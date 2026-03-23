@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Sentiment Analysis</title>
+    <!-- Use a modern Google Font (Outfit) for a sleek UI -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="background-globes">
+        <div class="globe globe-1"></div>
+        <div class="globe globe-2"></div>
+    </div>
+    
+    <div class="container">
+        <header>
+            <h1>Sentiment Analysis AI</h1>
+            <p>Classify user-entered text as Positive, Negative, or Neutral using a trained Naïve Bayes classifier.</p>
+        </header>
+
+        <main class="glass-panel">
+            <form id="sentiment-form">
+                <div class="input-group">
+                    <label for="review-text">Enter your text or movie review</label>
+                    <textarea id="review-text" placeholder="e.g. The cinematography was stunning and the plot was engaging!" rows="5" required></textarea>
+                </div>
+                <button type="submit" class="submit-btn" id="analyze-btn">
+                    <span class="btn-text">Analyze Sentiment</span>
+                    <span class="loader hidden"></span>
+                </button>
+            </form>
+
+            <div id="result-container" class="result-container hidden">
+                <h3>Analysis Result</h3>
+                <div class="result-card">
+                    <div class="sentiment-icon" id="sentiment-icon">😐</div>
+                    <div class="sentiment-details">
+                        <div class="sentiment-label" id="sentiment-label">Neutral</div>
+                        <div class="confidence-bar-container">
+                            <div class="confidence-bar" id="confidence-bar"></div>
+                        </div>
+                        <div class="confidence-text" id="confidence-text">0% Confidence</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <footer>
+            <div class="tech-stack">
+                <span>Python</span> • <span>Scikit-learn</span> • <span>Flask</span> • <span>HTML/CSS/JS</span>
+            </div>
+        </footer>
+    </div>
+    
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
